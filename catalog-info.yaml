@@ -1,0 +1,21 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: go-github-tekton-quay-060825xx-gitops
+  description: This is GitOps manifest for go-github-tekton-quay-060825xx   
+  links:
+    - url: https://www.redhat.com/en/solutions/trusted-software-supply-chain
+      title: Trusted Secure Supply Chain 
+      icon: dashboard
+      type: admin-dashboard
+  annotations:    
+    argocd/app-selector: tssc/gitops=go-github-tekton-quay-060825xx
+    backstage.io/kubernetes-id: go-github-tekton-quay-060825xx 
+    backstage.io/techdocs-ref: dir:. 
+    janus-idp.io/tekton: go-github-tekton-quay-060825xx
+spec:
+  type: gitops
+  owner: user:guest 
+  lifecycle: experimental
+  dependsOn:
+    - component:go-github-tekton-quay-060825xx
